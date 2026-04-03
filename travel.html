@@ -1,0 +1,191 @@
+!DOCTYPE html>
+<html>
+<head>
+  <title>Advanced Travel Website</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(120deg, #ff7e5f, #feb47b);
+      color: white;
+      text-align: center;
+    }
+
+    h1 { padding: 20px; }
+
+    input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    #home {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      color: black;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card:hover { transform: scale(1.05); }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    #details { display: none; padding: 20px; }
+
+    .box {
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 12px;
+      width: 70%;
+      margin: auto;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7e5f;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🌍 Explore the World</h1>
+
+<input type="text" placeholder="Search place..." onkeyup="searchPlace(this.value)">
+
+<div id="home">
+
+  <!-- MANY PLACES -->
+  <div class="card" data-name="paris" onclick="showPlace('paris')">
+    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34">
+    <h3>Paris ⭐4.8</h3>
+  </div>
+
+  <div class="card" data-name="tokyo" onclick="showPlace('tokyo')">
+    <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c">
+    <h3>Tokyo ⭐4.7</h3>
+  </div>
+
+  <div class="card" data-name="dubai" onclick="showPlace('dubai')">
+    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c">
+    <h3>Dubai ⭐4.6</h3>
+  </div>
+
+  <div class="card" data-name="bali" onclick="showPlace('bali')">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h3>Bali ⭐4.9</h3>
+  </div>
+
+  <div class="card" data-name="rome" onclick="showPlace('rome')">
+    <img src="https://images.unsplash.com/photo-1529260830199-42c24126f198">
+    <h3>Rome ⭐4.7</h3>
+  </div>
+
+  <div class="card" data-name="newyork" onclick="showPlace('newyork')">
+    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59">
+    <h3>New York ⭐4.6</h3>
+  </div>
+
+  <div class="card" data-name="maldives" onclick="showPlace('maldives')">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+    <h3>Maldives ⭐4.9</h3>
+  </div>
+
+  <div class="card" data-name="switzerland" onclick="showPlace('switzerland')">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+    <h3>Switzerland ⭐4.8</h3>
+  </div>
+
+  <div class="card" data-name="santorini" onclick="showPlace('santorini')">
+    <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad">
+    <h3>Santorini ⭐4.9</h3>
+  </div>
+
+  <div class="card" data-name="singapore" onclick="showPlace('singapore')">
+    <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0">
+    <h3>Singapore ⭐4.7</h3>
+  </div>
+
+  <div class="card" data-name="london" onclick="showPlace('london')">
+    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b">
+    <h3>London ⭐4.6</h3>
+  </div>
+
+</div>
+
+<div id="details">
+  <div class="box">
+    <h2 id="placeTitle"></h2>
+    <p id="placeDesc" style="white-space: pre-line;"></p>
+    <p id="budget"></p>
+    <p id="hotel"></p>
+    <button onclick="goBack()">Back</button>
+  </div>
+</div>
+
+<script>
+
+function searchPlace(val) {
+  let cards = document.querySelectorAll(".card");
+  val = val.toLowerCase();
+
+  cards.forEach(card => {
+    let name = card.getAttribute("data-name");
+    card.style.display = name.includes(val) ? "block" : "none";
+  });
+}
+
+function showPlace(place) {
+  home.style.display = "none";
+  details.style.display = "block";
+
+  const data = {
+    paris: ["Paris, France","Best: Apr-Jun","₹1.5L","Luxury hotels"],
+    tokyo: ["Tokyo, Japan","Best: Mar-May","₹1.2L","Capsule & luxury"],
+    dubai: ["Dubai, UAE","Best: Nov-Mar","₹1L","5-star hotels"],
+    bali: ["Bali, Indonesia","Best: Apr-Oct","₹80K","Resorts"],
+    rome: ["Rome, Italy","Best: Apr-Jun","₹1.3L","Boutique hotels"],
+    newyork: ["New York, USA","Best: Apr-Jun","₹1.4L","City hotels"],
+    maldives: ["Maldives","Best: Nov-Apr","₹2L","Beach resorts"],
+    switzerland: ["Switzerland","Best: Jun-Sep","₹2L","Mountain stays"],
+    santorini: ["Santorini, Greece","Best: Apr-Jun","₹1.6L","Sea view hotels"],
+    singapore: ["Singapore","Best: Feb-Apr","₹90K","Modern hotels"],
+    london: ["London, UK","Best: May-Sep","₹1.5L","Classic hotels"]
+  };
+
+  let p = data[place];
+  placeTitle.innerText = p[0];
+  placeDesc.innerText = p[1];
+  budget.innerText = "💰 Budget: " + p[2];
+  hotel.innerText = "🏨 Hotels: " + p[3];
+}
+
+function goBack() {
+  home.style.display = "grid";
+  details.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
